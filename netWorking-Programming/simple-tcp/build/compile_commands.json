@@ -1,0 +1,20 @@
+[
+{
+  "directory": "/root/study/netWorking-Tutorial/netWorking-Programming/simple-tcp/build",
+  "command": "/usr/bin/g++ -g -g -std=gnu++17 -o CMakeFiles/server.dir/server.cpp.o -c /root/study/netWorking-Tutorial/netWorking-Programming/simple-tcp/server.cpp",
+  "file": "/root/study/netWorking-Tutorial/netWorking-Programming/simple-tcp/server.cpp",
+  "output": "CMakeFiles/server.dir/server.cpp.o"
+},
+{
+  "directory": "/root/study/netWorking-Tutorial/netWorking-Programming/simple-tcp/build",
+  "command": "/usr/bin/g++ -g -g -std=gnu++17 -o CMakeFiles/client.dir/client.cpp.o -c /root/study/netWorking-Tutorial/netWorking-Programming/simple-tcp/client.cpp",
+  "file": "/root/study/netWorking-Tutorial/netWorking-Programming/simple-tcp/client.cpp",
+  "output": "CMakeFiles/client.dir/client.cpp.o"
+},
+{
+  "directory": "/root/study/netWorking-Tutorial/netWorking-Programming/simple-tcp/build",
+  "command": "/usr/bin/g++ -g -g -std=gnu++17 -o CMakeFiles/multiServer.dir/multiServer.cpp.o -c /root/study/netWorking-Tutorial/netWorking-Programming/simple-tcp/multiServer.cpp",
+  "file": "/root/study/netWorking-Tutorial/netWorking-Programming/simple-tcp/multiServer.cpp",
+  "output": "CMakeFiles/multiServer.dir/multiServer.cpp.o"
+}
+]
