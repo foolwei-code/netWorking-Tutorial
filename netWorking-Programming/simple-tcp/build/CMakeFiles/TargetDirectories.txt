@@ -1,5 +1,0 @@
-/root/study/netWorking-Tutorial/netWorking-Programming/simple-tcp/build/CMakeFiles/server.dir
-/root/study/netWorking-Tutorial/netWorking-Programming/simple-tcp/build/CMakeFiles/client.dir
-/root/study/netWorking-Tutorial/netWorking-Programming/simple-tcp/build/CMakeFiles/multiServer.dir
-/root/study/netWorking-Tutorial/netWorking-Programming/simple-tcp/build/CMakeFiles/edit_cache.dir
-/root/study/netWorking-Tutorial/netWorking-Programming/simple-tcp/build/CMakeFiles/rebuild_cache.dir

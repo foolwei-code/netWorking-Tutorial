@@ -1,2 +1,4 @@
-build/
-.cache/
+# Build directories at any level (including subdirectories)
+**/build/
+# Cache directories at any level (including subdirectories)
+**/.cache/
