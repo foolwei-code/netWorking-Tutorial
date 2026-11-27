@@ -23,10 +23,9 @@ int main() {
     }
     // 3.send and recv
     char buffer[BufferSize]{};
-    write(clientFd, "hello", 5);
+    write(clientFd, "helloworld", 10);
     read(clientFd, buffer, BufferSize);
     std::cout << buffer << std::endl;
-    getchar();
     // 4.close socket
     close(clientFd);
   } catch (const std::exception &e) {

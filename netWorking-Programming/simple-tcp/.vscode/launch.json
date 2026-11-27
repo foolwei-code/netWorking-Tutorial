@@ -18,6 +18,22 @@
             "request": "attach",
             "program": "${workspaceRoot}/build/multiServer",
             "pid": "${command:pickProcess}",
-        }
+        },
+        {
+            "name": "multipleIO",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceRoot}/build/multipleIO",
+            "args": [],
+            "cwd": "${workspaceRoot}"
+        },
+         {
+            "name": "LTAndET",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceRoot}/build/LTAndET",
+            "args": [],
+            "cwd": "${workspaceRoot}"
+        },
     ]
 }
