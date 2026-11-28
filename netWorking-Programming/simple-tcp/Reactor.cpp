@@ -211,19 +211,21 @@ int main() {
     g_epoll_fd = epoll_create1(0);
     if (g_epoll_fd == -1)
       throw std::runtime_error("epoll_create1 failed");
+    // 监听10个端口
+    for (int i = 0; i < 10; i++) {
+      int listen_fd = create_listen_socket(kServerPort + i);
 
-    int listen_fd = create_listen_socket(kServerPort);
+      auto *listen_conn = new Connector(listen_fd);
+      listen_conn->is_listen_ = true;
+      listen_conn->acceptHandler_ = acceptCallback;
 
-    auto *listen_conn = new Connector(listen_fd);
-    listen_conn->is_listen_ = true;
-    listen_conn->acceptHandler_ = acceptCallback;
+      if (!epoll_add(listen_fd, EPOLLIN, listen_conn)) {
+        delete listen_conn; // 析构函数会关闭 listen_fd
+        throw std::runtime_error("epoll_add listen failed");
+      }
 
-    if (!epoll_add(listen_fd, EPOLLIN, listen_conn)) {
-      delete listen_conn; // 析构函数会关闭 listen_fd
-      throw std::runtime_error("epoll_add listen failed");
+      std::cout << "server listening on port " << kServerPort + i << "\n";
     }
-
-    std::cout << "server listening on port " << kServerPort << "\n";
 
     std::array<epoll_event, 64> events{};
     while (true) {
