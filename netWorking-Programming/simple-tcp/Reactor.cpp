@@ -127,15 +127,19 @@ void readCallback(int fd, Connector &conn) {
     return;
   }
   if (n == 0) { // 对端关闭
-    std::cout << "client " << fd << " closed\n";
     close_conn(&conn);
     return;
   }
 
   conn.readLen_ = static_cast<int>(n);
+  std::string resposne = "HTTP/1.1 200 OK\r\n"
+                         "Content-Length: 2\r\n"
+                         "Content-Type: text/plain\r\n"
+                         "\r\n"
+                         "OK";
   // 简单 echo：把读到的数据放进写缓冲，注册 EPOLLOUT
-  std::memcpy(conn.writeBuffer_.data(), conn.readBuffer_.data(), n);
-  conn.writeLen_ = static_cast<int>(n);
+  std::memcpy(conn.writeBuffer_.data(), resposne.data(), resposne.size());
+  conn.writeLen_ = static_cast<int>(resposne.size());
 
   if (!epoll_mod(fd, EPOLLOUT, &conn)) {
     std::cerr << "epoll_mod EPOLLOUT failed: " << std::strerror(errno) << "\n";
