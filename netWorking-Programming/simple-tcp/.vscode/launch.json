@@ -27,11 +27,19 @@
             "args": [],
             "cwd": "${workspaceRoot}"
         },
-         {
+        {
             "name": "LTAndET",
             "type": "lldb",
             "request": "launch",
             "program": "${workspaceRoot}/build/LTAndET",
+            "args": [],
+            "cwd": "${workspaceRoot}"
+        },
+        {
+            "name": "Reactor",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceRoot}/build/Reactor",
             "args": [],
             "cwd": "${workspaceRoot}"
         },
