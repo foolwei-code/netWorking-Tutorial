@@ -147,7 +147,7 @@ typedef struct {
 static task_queue_t g_task_queues[WORKER_COUNT];
 
 static void task_queue_init(task_queue_t *q) {
-  q->head = q->tail = q->count = 0;
+  q->head = q->tail = q->count = 0;  // 初始化队列头、尾指针和计数器为0
   pthread_mutex_init(&q->mutex, NULL);
 }
 

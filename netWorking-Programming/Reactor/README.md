@@ -15,9 +15,13 @@ Reactor（反应堆）是一种事件驱动的并发网络编程模式。它的�
 | **Handler（事件处理器）**           | 每个 fd 绑定的回调，负责处理具体 I/O 和业务逻辑。                                              |
 | **Acceptor（连接接收器）**          | 专门处理监听 socket 上的连接建立，调用 `accept` 创建新连接并注册到 Reactor                     |
 
-## 3.工作流程
+## 3.Reacto架构的分类
 
-1. **注册**：启动时创建 listen socket，epoll_add` 注册 `EPOLLIN`，`data.ptr` 指向 `Connection`（`is_listening = true`，`acceptHandler_` 已设）。
+### 1.单线程单Reactor
+
+工作流程
+
+1. 注册**：启动时创建 listen socket，epoll_add` 注册 `EPOLLIN`，`data.ptr` 指向 `Connection`（`is_listening = true`，`acceptHandler_` 已设）。
 
 2. **等待**：Reactor 调 `epoll_wait` 阻塞。
 
@@ -27,4 +31,4 @@ Reactor（反应堆）是一种事件驱动的并发网络编程模式。它的�
 
 5. **数据就绪**：普通连接的 `EPOLLIN` 触发 `readCallback`，读到数据后把响应写进 `writeBuffer_`，`epoll_mod` 改成 `EPOLLOUT`。
 
-6. **可写**：`writeCallback` 写完再 `epoll_mod` 改回 `EPOLLIN`。
+6. **可写**：`writeCallback` 写完再 `epoll_mod` 改回 `EPOLLIN`
