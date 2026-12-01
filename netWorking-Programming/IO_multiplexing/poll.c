@@ -29,16 +29,16 @@ int main(int argc, char *argv[]) {
   server_addr.sin_family = AF_INET;
   server_addr.sin_addr.s_addr = htonl(INADDR_ANY);
   server_addr.sin_port = htons(SERVER_PORT);
-  if (bind(listen_fd, (struct sockaddr *)&server_addr, sizeof(server_addr)) <
-      0) {
-    perror("bind error");
-    close(listen_fd);
-    return -1;
-  }
   // 设置端口复用
   int opt = 1;
   if (setsockopt(listen_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
     perror("setsockopt error");
+    close(listen_fd);
+    return -1;
+  }
+  if (bind(listen_fd, (struct sockaddr *)&server_addr, sizeof(server_addr)) <
+      0) {
+    perror("bind error");
     close(listen_fd);
     return -1;
   }
