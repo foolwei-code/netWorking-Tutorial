@@ -1,0 +1,14 @@
+# libaio：内核异步 IO，队列深度 64
+[global]
+ioengine=libaio
+rw=randwrite
+bs=16k
+iodepth=64
+direct=1
+size=1G
+filename=/tmp/fio_uring_testfile
+runtime=10
+time_based
+group_reporting
+
+[libaio-16k-randwrite]

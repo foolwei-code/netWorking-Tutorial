@@ -1,0 +1,14 @@
+# psync：同步引擎，同一时刻只能挂 1 个未完成请求（iodepth 实际为 1）
+[global]
+ioengine=psync
+rw=randwrite
+bs=16k
+iodepth=1
+direct=1
+size=1G
+filename=/tmp/fio_uring_testfile
+runtime=10
+time_based
+group_reporting
+
+[psync-16k-randwrite]

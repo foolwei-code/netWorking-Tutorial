@@ -1,0 +1,14 @@
+# io_uring：队列深度 64，真正的异步提交/完成
+[global]
+ioengine=io_uring
+rw=randwrite
+bs=16k
+iodepth=64
+direct=1
+size=1G
+filename=/tmp/fio_uring_testfile
+runtime=10
+time_based
+group_reporting
+
+[uring-16k-randwrite]
