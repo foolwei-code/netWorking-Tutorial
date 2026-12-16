@@ -1,11 +1,10 @@
-cmake_minimum_required(VERSION 3.10)
-project(Reactor C)
-
 find_package(Threads REQUIRED)
 
-add_executable(Reactor1 Reactor1.c)
-add_executable(Reactor2 Reactor2.c)
-add_executable(Reactor3 Reactor3.c)
+add_executable(single_thread-single_reactor single_thread-single_reactor.c)
+add_executable(single_reactor-multi_thread single_reactor-multi_thread.c)
+add_executable(main_sub-reactor main_sub-reactor.c)
+add_executable(main_sub-reactor-muduo main_sub-reactor-muduo.c)
 
-target_link_libraries(Reactor2 PRIVATE Threads::Threads)
-target_link_libraries(Reactor3 PRIVATE Threads::Threads)
+target_link_libraries(single_reactor-multi_thread PRIVATE Threads::Threads)
+target_link_libraries(main_sub-reactor PRIVATE Threads::Threads)
+target_link_libraries(main_sub-reactor-muduo PRIVATE Threads::Threads)

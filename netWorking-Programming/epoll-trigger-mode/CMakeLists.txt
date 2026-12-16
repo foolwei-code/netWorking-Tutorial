@@ -1,0 +1,2 @@
+add_executable(edge_trigger edge_trigger.c)
+add_executable(level_trigger level_trigger.c)

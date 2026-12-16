@@ -1,0 +1,2 @@
+Hello from my tiny HTTP server!
+This file is served with mmap + writev.
