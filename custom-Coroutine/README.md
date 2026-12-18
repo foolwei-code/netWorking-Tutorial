@@ -29,9 +29,16 @@ tests/bench_create.c    创建/内存测试
 
 ## 构建
 
+使用 CMake：
+
 ```sh
-make
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
 ```
+
+产物输出到 `build/`：静态库 `build/libco.a`，示例与测试的可执行文件 `build/echo_server`、`build/echo_client`、`build/sleep_demo`、`build/test_basic`、`build/bench_switch`、`build/bench_create`、`build/bench_rawctx`。
+
+> 也保留了 `make` 方式（`Makefile`），两种构建可任选其一。
 
 ## API
 
@@ -52,15 +59,15 @@ make
 ## 运行
 
 ```sh
-./examples/sleep_demo
-./tests/test_basic
-./tests/bench_switch 100 100000
-./tests/bench_create 100000 64
+./build/sleep_demo
+./build/test_basic
+./build/bench_switch 100 100000
+./build/bench_create 100000 64
 
 # 终端 1
-./examples/echo_server 8888
+./build/echo_server 8888
 # 终端 2
-./examples/echo_client 127.0.0.1 8888 1000
+./build/echo_client 127.0.0.1 8888 1000
 ```
 
 ## 与 NtyCo 的差异

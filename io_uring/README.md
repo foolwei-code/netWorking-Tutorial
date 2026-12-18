@@ -15,29 +15,37 @@
 
 ## 编译
 
+依赖：CMake 3.16+、GCC、liburing 2.5+（`pkg-config` 可发现）、pthread；压测另需 fio 3.36+。
+
 ```bash
-make
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
 ```
+
+可执行文件生成在 `build/` 目录下。
+
+> 提示：`CMAKE_BUILD_TYPE=Release` 与源码里既有的 `-O2 -g -Wall -Wextra -Werror` 互不冲突，
+> 如不指定构建类型也按同样的编译选项输出。
 
 ## 运行
 
 ```bash
-./file_rw
-./batch_write
+./build/file_rw
+./build/batch_write
 
 ulimit -n 65535
-./uring_tcp_server 9999 &
-./epoll_tcp_server 2048 &
+./build/uring_tcp_server 9999 &
+./build/epoll_tcp_server 2048 &
 
 # 长连接：16 线程 × 每线程 320 连接 = 5120 连接，共 100 万次 64B 回显
-./test_qps_tcpclient -s 127.0.0.1 -p 9999 -t 16 -c 320 -n 1000000 -b 64
-./test_qps_tcpclient -s 127.0.0.1 -p 2048 -t 16 -c 320 -n 1000000 -b 64
+./build/test_qps_tcpclient -s 127.0.0.1 -p 9999 -t 16 -c 320 -n 1000000 -b 64
+./build/test_qps_tcpclient -s 127.0.0.1 -p 2048 -t 16 -c 320 -n 1000000 -b 64
 
 # 短连接：每个请求 connect + send/recv + close
-./test_qps_tcpclient -s 127.0.0.1 -p 9999 -t 16 -c 1 -n 200000 -m short
+./build/test_qps_tcpclient -s 127.0.0.1 -p 9999 -t 16 -c 1 -n 200000 -m short
 
 # 文件 IO（每项 10 秒，测试文件 /tmp/fio_uring_testfile，1GB，direct=1）
-make fio-bench
+cmake --build build --target fio-bench
 ```
 
 ## 实测结果（4 核 8GB，客户端与服务端同机 loopback）
